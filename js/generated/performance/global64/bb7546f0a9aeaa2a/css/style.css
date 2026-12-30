@@ -1,0 +1,22 @@
+/* Stable stylesheet entry point.
+ *
+ * Theme files provide visual tokens, component files consume them, and the
+ * active layout stylesheet is selected by js/theme/bootstrap.js before the
+ * application body is parsed. See docs/themes.md before adding a theme. */
+
+@import url("./foundation/tokens.css");
+@import url("./themes/index.css");
+@import url("./foundation/base.css");
+
+@import url("./components/boot.css");
+@import url("./components/views.css");
+@import url("./components/navigation.css");
+@import url("./components/search.css");
+@import url("./components/category-list.css");
+@import url("./components/grid.css");
+@import url("./components/detail.css");
+@import url("./components/dialogs.css");
+@import url("./components/zoom.css");
+@import url("./components/system-bars.css");
+@import url("./components/weight.css");
+@import url("./components/artwork.css");

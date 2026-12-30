@@ -1,0 +1,9 @@
+/* Theme registry for CSS.
+ *
+ * One theme per layout, iOS 18 on the phone and iPadOS on the desktop, each
+ * in Light and Dark.
+ * js/theme/bootstrap.js sets data-theme; selectors inside each file keep the
+ * other layout's theme inert. */
+
+@import url("./mobile/ios18.css");
+@import url("./desktop/ipados.css");
