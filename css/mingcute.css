@@ -1,0 +1,48 @@
+main { width:min(96%,940px); padding:26px 0 70px; }
+p,#count,small { color:var(--muted); }
+p { margin:6px 0; line-height:1.45; }
+.intro { max-width:77ch; margin:16px 0; color:var(--ink); }
+#tools,.bar { display:flex; gap:8px; align-items:center; }
+#tools { position:sticky; top:0; padding:8px 0; background:var(--paper); }
+#tools > *,button { background:white; border-radius:10px; border:1px solid var(--rule); min-width:0; min-height:42px; padding:0 12px; font-size:16px; }
+input[type=search] { flex:1; cursor:text; }
+button { font-size:14px; margin-left:5px; color:var(--blue); }
+button:disabled { opacity:.45; cursor:default; }
+.bar,.row { justify-content:space-between; font-size:14px; }
+.bar { margin:4px 0 10px; }
+#pairs { border-radius:16px; background:white; }
+.row { display:grid; align-items:center; grid-template-columns:minmax(170px,1.1fr) 1fr 1fr; padding:16px 18px; gap:22px; }
+.row + .row { border-top:1px solid #e4e4eb; }
+.row h2 { font-size:17px; margin:0 0 6px; overflow-wrap:anywhere; }
+small { display:block; margin-top:5px; font-size:13px; }
+.row .art { text-align:center; width:100%; min-width:0; margin:0; aspect-ratio:auto; position:static; }
+.art b { font-size:13px; display:block; margin-bottom:8px; }
+.art div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+.art a { display:block; background:#f6f6f9; text-decoration:none; color:var(--muted); font-size:13px; padding:8px 2px; border-radius:9px; }
+.art a:hover { background:#ecf5ff; color:var(--blue); }
+img { display:block; width:var(--side); max-width:100%; aspect-ratio:1; height:auto; margin:0 auto 5px; }
+#pairs:empty::before { display:block; padding:20px; content:'No matches. Try another name or group.'; }
+details { margin-top:18px; }
+summary { cursor:pointer; color:var(--blue); }
+@media(max-width:790px){
+ main { width:94%; }
+ h1 { font-size:27px; }
+ #tools { flex-wrap:wrap; }
+ input[type=search] { flex-basis:100%; }
+ #category { flex:1; }
+ .row { grid-template-columns:1fr 1fr; gap:10px; padding:16px 8px; }
+ .label { grid-column:1/-1; }
+ .row h2 { margin:0; }
+ .bar { flex-wrap:wrap; }
+ .label span { margin-right:10px; }
+ small { display:inline-block; margin:4px 9px 0 0; }
+ .art a { font-size:12px; }
+ .art div { gap:3px; }
+}
+@media(max-width:490px){
+ main:has(#size option[value="96"]:checked) .row { grid-template-columns:1fr; }
+}
+@media(max-width:355px){
+ main:has(#size option[value="64"]:checked) .row { grid-template-columns:1fr; }
+}
+@media(max-height:500px){#tools { position:static; }}

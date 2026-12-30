@@ -1,0 +1,20 @@
+.toolbar { grid-template-columns:minmax(140px,1fr) auto auto; }
+article { grid-template-columns:minmax(180px,1fr) minmax(260px,1.55fr) auto; }
+.reference { margin:0; }
+.reference a { flex:1 1 110px; max-width:160px; font-size:13px; }
+.reference img { width:44px; height:44px; }
+.reference a:hover { background:#ecf5ff; }
+.meta { font-weight:600; }
+@media(max-width:930px) {
+  .toolbar { grid-template-columns:1fr 1fr; }
+  .toolbar input { grid-column:1/-1; }
+}
+@media(max-width:720px) {
+  article { grid-template-columns:minmax(0,1fr) auto; }
+  .reference { grid-column:1/-1; }
+  .flag { grid-area:1/2; }
+}
+@media(max-width:540px) {
+  .toolbar { grid-template-columns:1fr; }
+  .reference a { flex-basis:40%; }
+}

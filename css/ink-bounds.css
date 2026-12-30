@@ -1,0 +1,116 @@
+/* The toolbar shows the real CSS size. Only the inspection row is magnified. */
+main { max-width: 1216px; }
+.title p, #toolbars p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.segments label { padding: 8px clamp(9px, 1vw, 15px); }
+.segments span { margin-left: 5px; color: var(--muted); font-weight: 400; }
+#toolbars { padding: 28px 0 24px; --size: 24px; }
+.strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: white;
+  margin-top: 16px;
+  padding: 10px;
+  border-radius: 14px;
+  min-height: 66px;
+}
+.strip button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0 auto;
+  width: min(100%, 46px);
+  min-width: 0;
+  height: 46px;
+  background: transparent;
+  border-radius: 10px;
+  border: 0;
+}
+.strip button:hover { background: var(--paper); }
+.strip [aria-pressed=true], .strip [aria-pressed=true]:hover {
+  color: var(--blue);
+  background: #e5f0ff;
+}
+.strip svg { width: var(--size); height: var(--size); pointer-events: none; }
+#zoom {
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 0 0 .5px #0000000d;
+}
+#sample {
+  max-width: min(270px, 48vw);
+  color: var(--blue);
+  background: white;
+  padding: 4px 0;
+  border: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+#inspect { padding: clamp(24px, 4.5vh, 44px) 0 28px; }
+.canvas {
+  width: min(72%, 24vh, 216px);
+  margin: 0 auto 24px;
+  position: relative;
+  aspect-ratio: 1;
+  outline: 1px solid #ccd4dc;
+}
+.canvas::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% / 12);
+  outline: 1px dashed #007aff99;
+}
+.canvas > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trace { color: #0085ff; }
+.trace * { fill: none !important; }
+figcaption { font-size: 15px; color: var(--ink); font-weight: 600; }
+figcaption strong { display: block; margin: 4px 0 0; color: var(--muted); font-size: 14px; font-weight: 400; }
+.note { border-top: 1px solid #e7e7ec; padding: 17px; text-align: center; color: var(--muted); }
+#error { color: #aa1818; }
+a { color: var(--blue); text-decoration: none; font-weight: 600; white-space: nowrap; }
+a:hover { text-decoration: underline; }
+@media (max-width: 1130px) {
+  #weights span { display: block; margin: 0; font-size: 12px; }
+  .segments label { padding: 7px 10px; }
+}
+@media (max-width: 930px) {
+  #weights { order: 1; width: 100%; }
+  #toolbars { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
+  #toolbars section { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #toolbars h2 { font-size: 17px; }
+  .strip { width: 52%; margin: 0; min-height: 54px; padding: 5px; }
+  .strip button { height: 44px; }
+  .canvas { width: min(78%, 164px); }
+}
+@media (max-width: 720px) {
+  header { gap: 10px; }
+  .title p { display: none; }
+  .segments label { padding: 7px; }
+  #toolbars p { display: none; }
+  #toolbars section { display: block; }
+  #toolbars h2 { margin: 0 0 4px 5px; font-size: 15px; }
+  .strip { width: 100%; padding: 4px; min-height: 50px; }
+  .strip button { height: 42px; }
+  .identity { gap: 2px 6px; }
+  #sample { font-size: 16px; }
+  #collection { width: 100%; }
+  #kind { display: none; }
+  #inspect { padding: 20px 0 16px; }
+  .canvas { margin-bottom: 12px; width: min(85%, 120px); }
+  figcaption, figcaption strong { font-size: 12px; }
+  .note { font-size: 13px; padding: 12px; }
+  footer { flex-wrap: wrap; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 400px) {
+  h1 { font-size: 21px; }
+  .segments label { font-size: 12px; padding: 6px; }
+  #weights label { font-size: 12px; }
+}
+@media (max-width: 355px) {
+  h1 { font-size: 19px; }
+  .segments label { padding: 6px 4px; }
+  #kind, #collection { font-size: 11px; }
+  .switch { gap: 4px; }
+  .meta { gap: 5px; padding-inline: 8px; }
+  .canvas { width: 80%; }
+  figcaption, figcaption strong { font-size: 11px; }
+}

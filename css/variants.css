@@ -1,0 +1,115 @@
+[hidden] { display: none !important; }
+main { max-width: 1160px; }
+#summary, #origin { margin-top: 5px; color: var(--muted); font-size: 14px; }
+#modes span, #catalog h2 span { color: var(--muted); margin-left: 5px; font-weight: 400; font-variant-numeric: tabular-nums; }
+#modes label { padding-inline: clamp(8px, 1.3vw, 18px); }
+#search {
+  padding: 9px 12px;
+  width: clamp(176px, 18vw, 228px);
+  font: inherit;
+  font-size: 16px;
+  border: 0;
+  background: #e4e4ea;
+  border-radius: 10px;
+  color: inherit;
+}
+#search::placeholder { color: var(--muted); }
+#search:focus-visible { outline: 2px solid var(--blue); }
+.workbench {
+  display: grid;
+  align-items: start;
+  gap: var(--gutter);
+  grid-template-columns: minmax(0, 1fr) clamp(314px, 31%, 356px);
+  padding-block: 24px;
+}
+#explain { font-size: 15px; color: #515158; margin-bottom: 20px; }
+#catalog section + section { margin-top: 22px; }
+#catalog h2 { font-size: 18px; margin-bottom: 10px; }
+#catalog h2 span { font-size: 14px; }
+.samples { display: grid; gap: var(--gap); grid-template-columns: repeat(8, minmax(0,1fr)); }
+.samples .tile > svg { width: 62%; height: 62%; }
+@media (hover: hover) {
+  button.tile:hover, .options button:hover { background: #e5e5eb; }
+}
+button.tile[aria-pressed=true], .options button[aria-pressed=true] {
+  background: #e3efff;
+  box-shadow: inset 0 0 0 2px #007aff;
+}
+#empty { text-align: center; margin-top: 72px; }
+#empty button { background: transparent; padding: 6px; color: var(--blue); border: none; }
+aside {
+  position: sticky;
+  top: 18px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 0 0 .5px #00000009;
+  padding: 0 20px;
+}
+.selection { text-align: center; padding: 26px 0 20px; }
+#preview { display: grid; place-items: center; margin: 0 auto 16px; }
+#preview > svg { width: clamp(105px,16vh,148px); height: auto; }
+#filename { overflow-wrap: anywhere; font-size: 20px; }
+aside section, #reason { padding-block: 16px; border-top: 1px solid #e3e3e8; }
+h3 { font-size: 15px; margin: 0 0 9px; font-weight: 600; }
+.options { display: flex; gap: 6px; }
+.options button {
+  background: var(--paper);
+  border: 0;
+  padding: 10px 3px;
+  border-radius: 10px;
+  flex: 1;
+  font-size: 13px;
+  min-width: 0;
+}
+.options button > svg { display: block; margin: 0 auto 6px; width: 29px; height: 29px; }
+#reason { font-size: 14px; line-height: 1.45; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); }
+nav { display: flex; gap: 16px; }
+nav a { color: var(--blue); font-weight: 600; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+@media (max-width: 1000px) {
+  .options button { font-size: 12px; }
+  .workbench { gap: 18px; }
+  .samples .tile > svg { width: 68%; height: 68%; }
+}
+@media (max-width: 930px) {
+  #modes { width: 100%; order: 1; }
+  .samples { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .workbench { grid-template-columns: minmax(0,1fr) 282px; }
+  aside { padding-inline: 14px; }
+}
+@media (max-width: 750px) {
+  .workbench { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 0; }
+  #explain { font-size: 13px; margin-bottom: 14px; }
+  #catalog h2 { font-size: 16px; margin-bottom: 7px; }
+  #catalog section + section { margin-top: 15px; }
+  #search { width: 43%; }
+  #summary { font-size: 12px; }
+  #modes label { font-size: 13px; padding-inline: 4px; }
+  #modes span { margin-left: 2px; }
+  .samples { grid-template-columns: repeat(8,minmax(0,1fr)); }
+  aside { top: auto; bottom: 0; box-shadow: 0 -2px 12px #00000010, 0 8px 0 var(--paper); padding-bottom: env(safe-area-inset-bottom); }
+  .selection { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 0; }
+  #preview { margin: 0; }
+  #preview > svg { width: 50px; height: 50px; }
+  #filename { font-size: 17px; }
+  #origin { font-size: 13px; margin-top: 2px; }
+  aside section { display: flex; gap: 5px; align-items: center; padding-block: 7px; }
+  h3 { margin: 0; min-width: 46px; font-size: 13px; }
+  .options { flex: 1; gap: 4px; }
+  .options button { padding: 6px 2px; font-size: 12px; border-radius: 7px; }
+  .options button > svg { width: 21px; height: 21px; margin: 0 auto 2px; }
+  #reason { font-size: 12px; padding-block: 8px; }
+  footer { flex-wrap: wrap; }
+  html { scroll-padding-bottom: 295px; }
+}
+@media (max-width: 500px) {
+  .samples { grid-template-columns: repeat(6,minmax(0,1fr)); }
+}
+@media (max-width: 380px) {
+  .samples { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  #modes label { font-size: 12px; }
+  #search { padding: 7px 8px; font-size: 14px; }
+  aside { padding-inline: 9px; }
+}
+@media (max-height: 530px) { aside { position: static; } }

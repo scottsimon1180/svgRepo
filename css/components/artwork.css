@@ -1,0 +1,27 @@
+/* Collection artwork paints with currentColor -- strokes and fills alike --
+ * where the sister app's glyphs took an inherited `fill`. Every rule that
+ * colors artwork with `fill` therefore has its `color` twin here, scoped to
+ * the layout whose stylesheet sets that fill. The UI's own glyphs
+ * (js/ICONS_linked.js) carry no paint and still follow `fill`. */
+
+.cell > svg,
+.preview > svg,
+.related__tile > svg,
+.row__glyph--art > svg { color: var(--icon); }
+
+:root[data-layout="desktop"] .row__glyph--art > svg { color: var(--row-glyph-fill); }
+:root[data-layout="desktop"] .row[aria-current="true"] .row__glyph--art > svg {
+  color: var(--row-selected-glyph);
+}
+:root[data-layout="desktop"] .cell--selected > svg { color: var(--on-tint); }
+
+:root[data-layout="mobile"] .row__glyph--art > svg { color: var(--row-glyph-fill); }
+:root[data-layout="mobile"] .row--pressed .row__glyph--art > svg { color: var(--row-press-glyph); }
+:root[data-layout="mobile"] .cell > svg { color: var(--cell-fill); }
+:root[data-layout="mobile"] .cell--pressed > svg { color: var(--cell-press-fill); }
+:root[data-layout="mobile"] .preview > svg { color: var(--preview-fill); }
+
+/* Theme selectors for UI glyphs otherwise override presentation attributes,
+ * filling the interiors of outline drawings. Tint artwork via color above. */
+svg[data-collection][fill="none"] { fill: none !important; }
+svg[data-collection][fill="currentColor"] { fill: currentColor !important; }

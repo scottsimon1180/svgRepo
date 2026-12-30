@@ -1,0 +1,229 @@
+/* The additions to the sister app's UI: the collection line, the style
+ * switch, the weight controls, the Quick Copy confirmation and the Offline
+ * setting. Built from the existing segmented control
+ * and tokens, so both themes draw them with nothing of their own. */
+
+/* --------------------------------------------------------- collection */
+
+/* The phone names the collection under the icon's name; the desktop gives it
+   a captioned section instead, as the sister app did for categories. */
+.modal__collection {
+  margin: -4px 0 14px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--label-secondary);
+  text-align: center;
+}
+
+:root[data-layout="desktop"] .modal__collection { display: none; }
+
+/* ------------------------------------------------------- style switch */
+
+#modal-styles { max-width: 320px; }
+
+:root[data-layout="desktop"] #modal-styles {
+  max-width: none;
+  margin: 0 0 14px;
+}
+
+/* --------------------------------------------------------------- weight */
+
+.weight { margin: 0 0 14px; }
+
+/* The presets: the segmented control again, full width, five across. */
+.weight__presets {
+  max-width: none;
+  margin: 0 0 8px;
+}
+
+/* Sized to their labels rather than equal, so "Regular" and "Medium" get the
+   room "Thin" and "Bold" do not need; five fit a 257px inspector. */
+.weight__presets .segmented__option {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+:root[data-layout="desktop"] .weight__presets .segmented__option { font-size: 12px; }
+
+/* The caption row also holds the exact value and reset. The phone sheet hides
+   section captions (detail.css); this one stays, since it carries controls. */
+.weight__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+:root[data-layout="mobile"] .weight__header { margin: 0 4px 8px; }
+
+:root[data-layout="mobile"] .weight__header .inspector-section__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: var(--label-secondary);
+}
+
+.weight__exact {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.weight__exact[hidden] { display: none; }
+
+/* One row: thinner, the slider, heavier. */
+.weight__custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weight__step {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--fill-segment);
+  color: var(--label);
+}
+
+.weight__step svg {
+  width: calc(12px * 1.2);
+  height: calc(12px * 1.2);
+  fill: currentColor;
+}
+
+.weight__step:disabled { color: var(--label-tertiary); }
+
+.weight__reset {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+@media (hover: hover) {
+  .weight__step:not(:disabled):hover { background: var(--surface-press, var(--fill-segment)); }
+}
+
+/* The track fills up to the knob in the tint, like the grid's size slider. */
+.weight__slider {
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 30px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.weight__slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--tint) var(--weight-fill, 50%),
+    var(--fill-segment) var(--weight-fill, 50%));
+}
+
+.weight__slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--tint) var(--weight-fill, 50%),
+    var(--fill-segment) var(--weight-fill, 50%));
+}
+
+.weight__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.12),
+    0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+.weight__slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.weight__field {
+  flex: none;
+  width: 46px;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--fill-segment);
+  color: var(--label);
+  font: 500 13px/26px var(--font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.weight__field:focus { outline: 2px solid var(--tint); outline-offset: 0; }
+.weight__field[aria-invalid="true"] { outline: 2px solid var(--danger); }
+
+/* Holds one line whether or not it has anything to say, so a warning never
+   moves the actions below it. */
+.weight__note {
+  min-height: 16px;
+  margin: 6px 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--label-secondary);
+  text-align: center;
+}
+
+.weight__note--error { color: var(--danger); }
+
+:root[data-layout="desktop"] .weight__note { text-align: left; }
+
+/* A supplied-weight design has no custom row: its weights are drawings. */
+.weight__custom[hidden] { display: none; }
+
+/* ------------------------------------------------------------ settings */
+
+/* A one-line explanation beside each settings action, in the tile's place. */
+.settings__status {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--label-secondary);
+}
+
+.settings__offline { color: var(--tint); }
+.settings__offline:disabled { color: var(--label-tertiary); cursor: default; }
+.settings__offline svg { fill: currentColor; }
+
+/* ----------------------------------------------------------- quick copy */
+
+/* Ctrl/Cmd-click confirms in the toolbar count ("Copied heart · 1.75"). A
+   narrow desktop window hides the count; the confirmation shows regardless,
+   for its 1.5 seconds, and gives way to the title if space runs out. */
+:root[data-layout="desktop"] .nav__count.nav__count--copied {
+  display: block;
+  flex-shrink: 1000;   /* the title keeps its width; this text truncates first */
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

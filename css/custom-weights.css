@@ -1,0 +1,42 @@
+main { width:min(620px,94%); padding:clamp(16px,4vh,42px) 0; }
+p { color:var(--muted); font-size:14px; margin-top:5px; }
+nav, #presets { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:20px 0 12px; }
+button { background:white; border:0; border-radius:11px; padding:0; min-height:44px; min-width:0; }
+button:hover:enabled { background:#edf5ff; }
+button:disabled { opacity:.4; cursor:default; }
+button[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--blue); background:#eff6ff; color:var(--blue); }
+svg { display:block; margin:auto; }
+nav button { height:55px; }
+section { padding:22px; background:white; border-radius:18px; }
+.heading, #preview, #adjust, #stepper { display:flex; align-items:center; justify-content:space-between; }
+#reset { padding:0 8px; color:var(--blue); }
+#preview { padding:26px 0; gap:4px; }
+figure { flex:1; text-align:center; }
+figure div { height:100px; display:grid; place-items:center; }
+figure:first-child { flex:1.6; border-right:1px solid var(--rule); }
+figcaption { font-size:13px; color:var(--muted); margin-top:8px; }
+#presets { grid-template-columns:repeat(5,1fr); margin:0; }
+#presets button { background:var(--paper); font-size:13px; padding:12px 0 8px; }
+#presets button[aria-pressed=true] { background:#eff6ff; }
+#presets svg { margin-bottom:7px; }
+small { display:block; font-size:12px; margin-top:2px; }
+#adjust { gap:18px; margin:18px 0 8px; }
+input[type=range] { flex:1; min-width:0; height:44px; accent-color:var(--blue); }
+#stepper { border-radius:11px; background:var(--paper); }
+#stepper button { background:transparent; width:42px; font-size:21px; color:var(--blue); }
+input[type=text] { cursor:text; font-size:16px; text-align:center; width:58px; border:0; background:white; height:36px; border-radius:7px; }
+#hint { min-height:2.6em; }
+[aria-invalid=true], #hint.error { color:#af3019; }
+@media(max-width:510px) {
+  main { width:95%; }
+  h1 { font-size:26px; }
+  nav { gap:2px; margin-top:12px; }
+  nav button { height:44px; }
+  section { padding:14px 10px; }
+  #preview { padding:14px 0 20px; }
+  figure div { height:84px; }
+  figure:first-child svg { width:76px; height:76px; }
+  #presets { gap:2px; }
+  #presets button, figcaption { font-size:12px; }
+  #adjust { gap:8px; }
+}
